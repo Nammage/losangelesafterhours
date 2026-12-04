@@ -5,7 +5,7 @@
 // environment variables (a Slack incoming webhook, Zapier/Make hook, or your
 // CRM's inbound URL). Each lead is POSTed there as JSON.
 
-const FIELDS = ['name', 'business', 'phone', 'email', 'areaCode', 'closesAt', 'notes'];
+const FIELDS = ['name', 'business', 'phone', 'email', 'plan', 'areaCode', 'closesAt', 'notes'];
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') {
@@ -35,7 +35,7 @@ module.exports = async (req, res) => {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          text: `New LosAngelesAfterHours lead: ${lead.name}, ${lead.business}, ${lead.phone}, ${lead.email} (area code ${lead.areaCode}, closes ${lead.closesAt})`,
+          text: `New LosAngelesAfterHours lead: ${lead.name}, ${lead.business}, ${lead.phone}, ${lead.email} (plan ${lead.plan}, area code ${lead.areaCode}, closes ${lead.closesAt})`,
           ...lead,
         }),
       });

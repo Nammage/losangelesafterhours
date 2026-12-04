@@ -122,6 +122,18 @@ section{padding:112px 0}
 .where b{font-weight:600;display:block;font-size:1.2rem;letter-spacing:-.015em}
 .where span{color:var(--sub)}
 
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,340px));gap:20px;justify-content:center;margin-top:48px;text-align:left}
+.plan{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:30px;display:flex;flex-direction:column}
+.plan.main{border-color:var(--ink)}
+.plan .price{display:flex;align-items:baseline;gap:8px;margin-top:18px}
+.plan .price b{font-size:3rem;font-weight:600;letter-spacing:-.04em;line-height:1}
+.plan .price span{color:var(--sub)}
+.plan .mins{font-weight:500;margin-top:18px}
+.plan .for{color:var(--sub);margin:6px 0 26px}
+.plan .btn{margin-top:auto;text-align:center}
+@media(max-width:700px){.plans{grid-template-columns:1fr}}
+
 /* faq */
 .faq{max-width:760px;margin:44px auto 0;text-align:left}
 .faq details{border-bottom:1px solid var(--line)}
@@ -157,6 +169,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <a href="#features">Features</a>
     <a href="#how">How it works</a>
     <a href="#numbers">Area codes</a>
+    <a href="#pricing">Pricing</a>
     <a href="#questions">Questions</a>
     <a class="btn" href="#get">Get my number</a>
   </nav>
@@ -244,7 +257,30 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     </div>
   </section>
 
-  <section class="soft" id="questions">
+  <section class="soft" id="pricing">
+    <div class="wrap center">
+      <h2>Simple monthly pricing</h2>
+      <p class="sub">Both plans include a local LA number, after-hours answering, text-back and your morning list.</p>
+      <div class="plans">
+        <div class="plan">
+          <h3>Starter</h3>
+          <p class="price"><b>$29</b><span>per month</span></p>
+          <p class="mins">75 answered minutes a month</p>
+          <p class="for">For shops that get a few calls after closing.</p>
+          <a class="btn ghost" href="#get" data-plan="Starter">Choose Starter</a>
+        </div>
+        <div class="plan main">
+          <h3>Business</h3>
+          <p class="price"><b>$99</b><span>per month</span></p>
+          <p class="mins">200 answered minutes a month</p>
+          <p class="for">For teams whose phones keep ringing at night and on weekends.</p>
+          <a class="btn" href="#get" data-plan="Business">Choose Business</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="questions">
     <div class="wrap center">
       <h2>Questions before you switch</h2>
       <div class="faq">
@@ -269,6 +305,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
           <label>Business name<input name="business" autocomplete="organization" required></label>
           <label>Mobile phone<input name="phone" type="tel" autocomplete="tel" required></label>
           <label>Email<input name="email" type="email" autocomplete="email" required></label>
+          <label class="full">Plan<select name="plan" id="formPlan"><option value="Starter">Starter, $29 a month, 75 minutes</option><option value="Business" selected>Business, $99 a month, 200 minutes</option><option value="unsure">Not sure yet</option></select></label>
           <label>Area code<select name="areaCode" id="formCode"></select></label>
           <label>We close at<select name="closesAt">
             <option>3 PM</option><option>4 PM</option><option>5 PM</option><option selected>6 PM</option><option>7 PM</option><option>8 PM</option><option>9 PM</option><option>10 PM</option><option>11 PM</option><option value="varies">It varies</option>
@@ -351,6 +388,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   formCode.add(new Option('I’m keeping my number','port'));
   formCode.add(new Option('Not sure yet','unsure'));
   pick(1);
+
+  /* choosing a plan fills it in on the form */
+  [].forEach.call(document.querySelectorAll('[data-plan]'),function(a){a.addEventListener('click',function(){$('formPlan').value=a.getAttribute('data-plan')})});
 
   /* lead form */
   var form=$('lead'), msg=$('formmsg');

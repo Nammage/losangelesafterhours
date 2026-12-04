@@ -31,6 +31,6 @@ Each lead is POSTed there as JSON (with a `text` field, so a Slack incoming webh
 ## Before launch
 
 - Confirm the feature list and FAQ answers match what the service actually does.
-- There is no pricing section yet; add one once prices are set.
+- Pricing: Starter $29/month (75 minutes) and Business $99/month (200 minutes). Confirm the Starter minutes and decide what happens when a plan runs out of minutes.
 - The calls in the hero inbox are examples and use fictional 555-01XX numbers.
 - The font (Geist) loads from Google Fonts.
